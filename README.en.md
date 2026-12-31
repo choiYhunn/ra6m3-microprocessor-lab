@@ -1,6 +1,8 @@
-# RA6M3 Microprocessor Laboratory Portfolio
+# Technical record — RA6M3 Microprocessor Laboratory Portfolio
 
-[한국어](README.md) | [English](README.en.md)
+The concise, updated project overview is available in [README.md](README.md). This document retains detailed implementation, reproduction and attribution notes.
+
+[Overview](README.md) · [한국어](README.ko.md)
 
 These are two Renesas EK-RA6M3 coursework projects: a **three-floor elevator controller** and an **educational transmission controller (TCU)**.
 
@@ -21,28 +23,13 @@ My original board-level application code is kept in [`board_original/`](board_or
 
 The application logic was separated from board-specific FSP initialization and peripheral calls, then reconstructed as small C modules driven only by inputs and elapsed time. The control flow can therefore be reviewed and tested without the board, while generated code and course materials remain private.
 
-```mermaid
-flowchart LR
-    I["Input / event / elapsed time"] --> C["Portable C11 control core"]
-    C --> S["Observable state and command"]
-    H["Host assertion tests"] --> C
-    C -. "Board integration boundary" .-> P["IRQ · AGT/GPT · PWM · UART · CAN · DAC"]
-```
+See the [engineering illustration and overview](README.md).
 
 ## Elevator Controller
 
 ### State structure
 
-```mermaid
-stateDiagram-v2
-    [*] --> IDLE
-    IDLE --> MOVING: pending request
-    MOVING --> ARRIVED: target floor reached
-    ARRIVED --> DOOR_OPEN: arrival audio completed
-    DOOR_OPEN --> DOOR_CLOSE: close request or timeout
-    DOOR_CLOSE --> IDLE: no pending request
-    DOOR_CLOSE --> MOVING: next request selected
-```
+See the [engineering illustration and overview](README.md).
 
 ### Implementation
 
@@ -59,14 +46,7 @@ The original board submission connected floor-button IRQs, AGT timekeeping, GPT 
 
 ### Control flow
 
-```mermaid
-flowchart TD
-    A["Lever P / N / D / R"] --> B{"Drive mode"}
-    B -- "Automatic" --> C["Throttle-based shift policy"]
-    B -- "Manual" --> D["Guarded up/down request"]
-    C --> E["Gear 1–4"]
-    D --> E
-```
+See the [engineering illustration and overview](README.md).
 
 On the original board, `engine_error` was a status flag set from the CDS sensor reading; it showed `E` on the FND and triggered a UART diagnostic string. The public core keeps the field only; no protection logic that blocks shifting on this flag is implemented.
 
